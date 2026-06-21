@@ -15,6 +15,7 @@
 ## 章ごとのサンプル
 
 - [ch03-counter](ch03-counter/) ― カウンター（`@Observable` + `@State` の初出。コンソールからの初ビルド）
+- [ch04-qrcode](ch04-qrcode/) ― QR コード生成（`CIFilter.qrCodeGenerator`。実機への署名・デプロイ）
 
 > 以降の章のサンプルは、本書の執筆に合わせて順次追加します。
 
