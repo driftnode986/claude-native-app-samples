@@ -37,9 +37,9 @@ VStack(alignment: .leading, spacing: 16) {
 
 ## 崩れる例と、直したあとを切り替える
 
-`ContentView` は、起動引数 `LAYOUT_BROKEN` の有無で2つのレイアウトを切り替えます。本書の図 6-2／6-3 はこの2状態を撮り分けたものです。
+`ContentView` は、起動引数 `LAYOUT_BROKEN` の有無で2つのレイアウトを切り替えます。本書の図6-2（崩れ）と図6-3（直したあと）は、この2状態を撮り分けたものです。
 
-**崩れる例（6-5）** は、`GeometryReader` で画面サイズを取り、`offset` で座標を手計算します。特定の画面幅でしか正しくならず、別のサイズではカードが枠からはみ出します。
+**崩れる例（本書 図6-2）** は、`GeometryReader` で画面サイズを取り、`offset` で座標を手計算します。特定の画面幅でしか正しくならず、別のサイズではカードが枠からはみ出します。
 
 ```swift
 GeometryReader { geo in
@@ -48,7 +48,7 @@ GeometryReader { geo in
 }
 ```
 
-**直したあと（6-6）** は、手計算をやめて宣言的に書きます。画面サイズが変わっても崩れません。
+**直したあと（本書 図6-3）** は、手計算をやめて宣言的に書きます。画面サイズが変わっても崩れません。
 
 ```swift
 VStack {
@@ -69,7 +69,13 @@ xcodebuild -scheme WeatherCard \
   -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
 
-崩れる例を再現したいときは、起動時に `LAYOUT_BROKEN` を渡します（Xcode の Scheme → Run → Arguments、またはコマンドからの起動引数）。
+崩れる例を再現したいときは、起動時に `LAYOUT_BROKEN` を渡します。コマンドからは、起動時の引数として末尾に付けます。
+
+```bash
+xcrun simctl launch <SIM_ID> com.example.weathercard LAYOUT_BROKEN
+```
+
+Xcode から動かす場合は Scheme → Run → Arguments に `LAYOUT_BROKEN` を追加します。
 
 ダーク／ライトの見え方を撮り比べるには、シミュレータの外観を切り替えます。
 

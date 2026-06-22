@@ -29,6 +29,15 @@ let output = filter.outputImage?
     .transformed(by: CGAffineTransform(scaleX: 10, y: 10))
 ```
 
+得られる `output` は `CIImage` で、そのままでは SwiftUI に表示できません。`CIContext` で `CGImage` に変換してから `Image` で表示します。
+
+```swift
+let context = CIContext()
+if let cg = context.createCGImage(output, from: output.extent) {
+    Image(decorative: cg, scale: 1)
+}
+```
+
 状態は `@Observable` のモデルで持ち、`TextField` の入力を `@State` でバインドします。入力が変わると QR が作り直されます。
 
 ## 実機にビルドして焼く

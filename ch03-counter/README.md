@@ -40,6 +40,8 @@ struct ContentView: View {
 
 ## ビルドと起動
 
+ここでは、`Counter` という名前で新規プロジェクトを作り、ソースをこのディレクトリのファイルで置き換えた状態を前提にします（プロジェクト名 `Counter` がそのまま scheme 名になります）。
+
 シミュレータの UDID を確認します。
 
 ```bash
@@ -52,11 +54,12 @@ scheme を確認します。
 xcodebuild -list -project Counter.xcodeproj
 ```
 
-シミュレータ向けにビルドします（`<SIM_ID>` は上で控えた UDID）。
+シミュレータ向けにビルドします（`<SIM_ID>` は上で控えた UDID）。`-derivedDataPath ./build` を付けると、出力先が分かりやすくなります。
 
 ```bash
 xcodebuild -scheme Counter \
   -destination 'platform=iOS Simulator,id=<SIM_ID>' \
+  -derivedDataPath ./build \
   build
 ```
 
@@ -64,11 +67,12 @@ xcodebuild -scheme Counter \
 
 ```bash
 xcrun simctl boot <SIM_ID>
-xcrun simctl install <SIM_ID> <path/to/Counter.app>
+xcrun simctl install <SIM_ID> \
+  ./build/Build/Products/Debug-iphonesimulator/Counter.app
 xcrun simctl launch <SIM_ID> com.example.counter
 ```
 
-`<path/to/Counter.app>` は、ビルド時に出力される DerivedData の中の `Debug-iphonesimulator/Counter.app` です。Bundle ID（`com.example.counter` の部分）は、自分のプロジェクトに合わせて読み替えてください。
+Bundle ID（`com.example.counter` の部分）は、自分のプロジェクトに合わせて読み替えてください。
 
 ## もう一歩
 

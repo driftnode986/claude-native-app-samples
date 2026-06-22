@@ -14,15 +14,21 @@
 
 ## 章ごとのサンプル
 
+本書で実際にアプリを作る章ごとに、完成コードをまとめています。
+
 - [ch03-counter](ch03-counter/) ― カウンター（`@Observable` + `@State` の初出。コンソールからの初ビルド）
 - [ch04-qrcode](ch04-qrcode/) ― QR コード生成（`CIFilter.qrCodeGenerator`。実機への署名・デプロイ）
 - [ch06-weather-card](ch06-weather-card/) ― 天気カード（手計算レイアウトの崩れと、宣言的レイアウトへの直し。見た目検証）
-
-> 以降の章のサンプルは、本書の執筆に合わせて順次追加します。
+- [ch07-todo](ch07-todo/) ― TODO（Swift Testing でのロジックテストと、要素ベースの UI 操作）
+- [ch09-stopwatch](ch09-stopwatch/) ― ストップウォッチ（ハプティックで「人が判断する触感」を扱う）
 
 ## 使い方
 
-各章のディレクトリに移動し、README の手順に従って `xcodebuild` でビルドします。たとえば ch03 なら、シミュレータの UDID を確認してから次のように進めます。
+各ディレクトリには、アプリのソース一式（`.swift` と `Assets.xcassets`）が入っています。`.xcodeproj` は含めていません。手元で動かすときは、Xcode で新規 App プロジェクトを作り、生成された `ContentView.swift` などを各ディレクトリのファイルで置き換えるのが簡単です。本書ではこの作成からビルドまでをコンソールで進めます。
+
+**新規プロジェクトの名前は、各章のアプリ名（`Counter` / `QRCode` / `WeatherCard` / `TodoApp` / `Stopwatch`）に合わせてください。** プロジェクト名がそのまま scheme 名になるため、各章 README の `xcodebuild -scheme <名前>` をそのまま使えます。
+
+ビルドはコンソールから `xcodebuild` で行います。たとえば ch03 なら、シミュレータの UDID を確認してから次のように進めます。
 
 ```bash
 xcrun simctl list devices available   # 使うシミュレータの UDID を控える
@@ -32,7 +38,7 @@ xcodebuild -scheme Counter \
   build
 ```
 
-詳しい手順は各章の README と本書本文を参照してください。
+`<SIM_ID>` の代わりに `name=iPhone 17` のように機種名でも指定できます。詳しい手順は各章の README と本書本文を参照してください。
 
 ## ライセンス
 
