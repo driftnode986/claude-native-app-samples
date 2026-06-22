@@ -16,6 +16,7 @@
 
 - [ch03-counter](ch03-counter/) ― カウンター（`@Observable` + `@State` の初出。コンソールからの初ビルド）
 - [ch04-qrcode](ch04-qrcode/) ― QR コード生成（`CIFilter.qrCodeGenerator`。実機への署名・デプロイ）
+- [ch06-weather-card](ch06-weather-card/) ― 天気カード（手計算レイアウトの崩れと、宣言的レイアウトへの直し。見た目検証）
 
 > 以降の章のサンプルは、本書の執筆に合わせて順次追加します。
 
